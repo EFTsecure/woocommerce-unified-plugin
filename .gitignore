@@ -1,0 +1,80 @@
+# IDE and Editor files
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+.project
+.buildpath
+.settings/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# Local development config
+includes/local-config.php
+wp-config-local.php
+
+# Node.js dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build artifacts
+/build/
+/dist/
+*.min.js
+*.min.css
+
+# Logs
+*.log
+logs/
+debug.log
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# WordPress specific
+wp-config.php
+.htaccess
+/uploads/
+/upgrade/
+/backup-db/
+/backups/
+/cache/
+
+# Plugin specific
+assets/js/*.asset.php
+vendor/
+composer.lock
+
+# Testing
+/tests/coverage/
+phpunit.xml
+
+# Environment files
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Archive files
+*.zip
+*.tar.gz
+*.rar
+
+# Database dumps
+*.sql
+*.sqlite

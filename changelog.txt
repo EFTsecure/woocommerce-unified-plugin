@@ -1,0 +1,260 @@
+*** WooCommerce Callpay Unified Payment Gateway Changelog ***
+
+= 2.0.0 - 2025.01.23 =
+*** MAJOR UPDATE - API v2 Migration ***
+
+** BREAKING CHANGES **
+* Replaced username/password authentication with org_id/api_salt (API v2)
+* Migration required: Update your API credentials in plugin settings after upgrade
+* Old authentication method no longer supported
+
+** New Features **
+* Full WooCommerce Blocks checkout support
+* White label domain support for custom branding
+* Enhanced token-based authentication system (SHA256)
+* Real-time domain validation in admin settings
+* Comprehensive debug logging system
+* Modern WordPress coding standards compliance
+* Enhanced error handling and user feedback
+* Improved admin interface with field validation
+* Support for both redirect and popup modes (classic checkout)
+* Blocks checkout uses secure redirect mode only
+* Migration notice for users upgrading from v1.x
+
+** API Improvements **
+* Upgraded to Callpay API v2 endpoints
+* Enhanced security with SHA256 token generation
+* Improved error handling and response parsing
+* Better connection testing and validation
+* Support for white label domain switching
+* Enhanced payment key generation
+* Better transaction verification
+
+** Technical Enhancements **
+* Complete code restructure following WordPress best practices
+* Improved class organization and file structure
+* Enhanced JavaScript for better user experience
+* Better integration with WooCommerce core functions
+* Optimized database queries and caching
+* Improved compatibility with latest WordPress/WooCommerce versions
+* Removed legacy eval() security vulnerability
+* Cleaned up debug console.log spam in production
+* Consolidated blocks registration (removed duplicate code)
+
+** User Experience **
+* Clearer admin settings with examples and validation
+* Better error messages and user guidance
+* Improved checkout flow for both classic and blocks
+* Enhanced mobile responsiveness
+* Better accessibility compliance
+* Consistent order status handling (virtual=completed, physical=processing)
+
+** Developer Features **
+* New hooks and filters for customization
+* Improved documentation and code comments
+* Better debugging tools and logging
+* Enhanced test mode support
+* Comprehensive error reporting
+* IPN debugging with detailed request logging
+
+** Security **
+* Enhanced API security with token-based auth
+* Improved credential validation
+* Better domain validation for white label
+* Enhanced data sanitization and validation
+* Improved protection against common vulnerabilities
+* Removed unsafe eval() from legacy widget code
+* Enhanced origin checking for postMessage events
+
+** Bug Fixes **
+* Fixed white label domain validation (FILTER_VALIDATE_DOMAIN doesn't exist in PHP)
+* Fixed order status inconsistency between payment flows
+* Fixed orphaned action hooks that were causing confusion
+* Removed commented-out card tokenization code
+* Simplified payment key URL detection
+* Simplified transaction ID retrieval logic
+* Fixed isset checks for saved card functionality
+* Fixed blocks registration being called multiple times
+
+** Logging & Debugging **
+* Added comprehensive IPN request logging
+* Added payment key creation logging
+* Added API validation logging
+* Added white label domain validation logging
+* Enhanced error context in all API responses
+* Improved log formatting for easier debugging
+
+= 1.0.5 - 2020.05.21 =
+** Compatibility **
+* Added WooCommerce 3.x full compatibility
+* Fixed checkout widget initialization issues
+* Improved error handling for newer WooCommerce versions
+* Updated deprecated function calls
+* Enhanced mobile checkout experience
+
+** Bug Fixes **
+* Fixed checkout form validation issues
+* Resolved payment gateway selection problems
+* Fixed order status update inconsistencies
+* Corrected webhook processing errors
+* Improved transaction verification process
+
+= 1.0.4 - 2018.03.15 =
+** Improvements **
+* Enhanced order processing workflow
+* Better integration with WooCommerce order management
+* Improved payment confirmation handling
+* Updated admin interface styling
+* Enhanced compatibility testing
+
+** Bug Fixes **
+* Fixed rare checkout timeout issues
+* Resolved currency formatting problems
+* Corrected webhook URL generation
+* Fixed admin settings save issues
+
+= 1.0.3 - 2017.05.05 =
+** New Features **
+* Added comprehensive webhook support for real-time notifications
+* Introduced redirect payment mode as alternative to popup
+* Added checkout widget enabling/disabling option
+* Implemented order pre-creation for checkout widget
+* Enhanced payment status tracking and reporting
+
+** Improvements **
+* Better validation error handling and user feedback
+* Improved payment flow reliability
+* Enhanced logging for debugging purposes
+* Better integration with WooCommerce order statuses
+* Improved admin interface usability
+
+** Bug Fixes **
+* Fixed validation errors on checkout
+* Resolved payment method selection issues
+* Corrected order status synchronization
+* Fixed rare cases of duplicate order creation
+* Improved error recovery mechanisms
+
+** Security **
+* Enhanced payment data validation
+* Improved webhook signature verification
+* Better protection against payment manipulation
+* Enhanced secure communication protocols
+
+= 1.0.2 - 2017.03.07 =
+** Bug Fixes **
+* Major validation system overhaul
+* Fixed critical checkout validation errors
+* Resolved payment gateway initialization issues
+* Corrected form field validation problems
+* Fixed compatibility issues with some themes
+
+** Improvements **
+* Enhanced error messaging for better user guidance
+* Improved checkout form stability
+* Better handling of edge cases in payment processing
+* Enhanced logging for troubleshooting
+* Improved admin interface feedback
+
+** Technical **
+* Code optimization for better performance
+* Improved database query efficiency
+* Enhanced error handling mechanisms
+* Better integration with WordPress hooks
+* Improved compatibility with other plugins
+
+= 1.0.1 - 2016.12.15 =
+** Compatibility Fixes **
+* Fixed compatibility issues with older WordPress versions
+* Resolved conflicts with certain theme configurations
+* Improved plugin activation/deactivation handling
+* Fixed admin interface display issues on some configurations
+* Enhanced database table creation and management
+
+** Bug Fixes **
+* Corrected payment method display issues
+* Fixed checkout form initialization problems
+* Resolved rare PHP error conditions
+* Fixed settings page saving issues
+* Improved error handling during plugin setup
+
+** Improvements **
+* Enhanced plugin initialization process
+* Better error reporting and logging
+* Improved admin interface responsiveness
+* Enhanced compatibility checking
+* Better plugin cleanup on deactivation
+
+= 1.0.0 - 2016.11.29 =
+** Initial Release **
+* Complete payment gateway integration for WooCommerce
+* Support for instant EFT payments from major South African banks
+* Credit card processing capabilities
+* Secure payment popup integration
+* Admin configuration interface
+* Order management integration
+* Payment status tracking
+* Basic webhook support
+* Multi-currency support (ZAR/NAD)
+* Customer payment method management
+* Comprehensive logging system
+* Security features and validation
+* Mobile-responsive checkout experience
+* Integration with WooCommerce order management
+* Support for test and live payment modes
+
+** Supported Banks **
+* ABSA Bank
+* Standard Bank
+* Investec Bank
+* First National Bank (FNB)
+* Nedbank
+
+** Core Features **
+* Instant EFT processing
+* Credit card tokenization
+* Secure payment handling
+* Real-time order updates
+* Comprehensive admin controls
+* Customer account integration
+* Mobile-optimized checkout
+* Detailed transaction logging
+* Multi-language support
+* Extensive customization options
+
+---
+
+** Upgrade Instructions for v2.0.0 **
+
+If upgrading from v1.x to v2.0.0, follow these steps:
+
+1. Backup your WordPress site and database
+2. Update the plugin via WordPress admin or manually
+3. Go to WooCommerce > Settings > Payments > Callpay Unified Payment Gateway
+4. You'll see a red error notice about API v2 credentials needed
+5. Log into your Callpay account dashboard
+6. Get your Organisation ID (numeric value)
+7. Go to Settings > General in Callpay dashboard
+8. Configure/retrieve your API Salt (alphanumeric string)
+9. Enter both values in the plugin settings
+10. Save settings - the plugin will test the connection
+11. Test with a small transaction before going live
+
+Your old username/password credentials will not work with v2.0.0.
+
+For detailed migration guide, visit: https://docs.callpay.com/woocommerce/api-v2-migration
+
+---
+
+** Support & Documentation **
+
+* Plugin Documentation: https://docs.callpay.com/woocommerce
+* API Documentation: https://docs.callpay.com/api
+* Support Email: support@onegate.co.za
+* GitHub Issues: https://github.com/Callpay/woocommerce-enterprise/issues
+
+** Contributors **
+* Callpay Development Team
+* OneGate Payment Solutions
+
+Made with ❤️ in South Africa
